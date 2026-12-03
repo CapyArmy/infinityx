@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFINITY X (Powered by Data by M) — Executive Light-Mode War-Room</title>
+
+  <!-- Google Fonts: Inter for crisp FinTech UI & Cairo for Arabic Executive Mode -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            ar: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F8FAFC',
+            ink: '#09090B',
+            royal: '#2563EB',
+            emeraldExec: '#059669',
+            amberExec: '#D97706',
+            crimsonExec: '#DC2626',
+            indigoExec: '#6D28D9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #09090B;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exec-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exec-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Arabic Executive Mode Toggle */
+    .ar-block {
+      display: none;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    body.ar-mode .ar-block {
+      display: block;
+    }
+    .ar-inline {
+      display: none;
+      font-family: 'Cairo', sans-serif;
+    }
+    body.ar-mode .ar-inline {
+      display: inline;
+    }
+
+    /* Crisp Light-Mode Range Sliders */
+    input[type="range"].exec-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563EB;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].exec-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563EB;
+      border: 2.5px solid #FFFFFF;
+      cursor: pointer;
+    }
+
+    /* Subtle light scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900 ar-mode">
+
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+
+        <!-- Left: Brand Lockup + Live Editable Client Project Name -->
+        <div class="flex flex-wrap items-center justify-between xl:justify-start gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Infinity X Emblem -->
+            <div class="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-ink">INFINITY <span class="text-royal">X</span></span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-50 text-royal border border-blue-200">
+                  Powered by Data by M • Neutral Intelligence Partner
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Editable Client Project Name -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Client Project</span>
+            <span id="clientNameDisplay" class="text-xs sm:text-sm font-extrabold text-ink">East Horizon Residences</span>
+            <input id="clientNameInput" type="text" class="hidden bg-white border border-royal rounded-lg px-2 py-0.5 text-xs sm:text-sm font-bold text-ink focus:outline-none w-44" />
+            <button type="button" onclick="toggleClientEdit()" class="text-xs font-bold text-royal hover:text-blue-800 px-1.5 py-0.5 rounded-md hover:bg-blue-50 transition">
+              <span id="clientEditLabel">Edit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Axis Selector + Launch Alerts Button + Arabic Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Egyptian Market Axis Selector -->
+          <div class="relative flex-1 sm:flex-none">
+            <select id="axisSelector" aria-label="Select Egyptian Market Axis"
+              class="w-full sm:w-72 appearance-none bg-white border border-slate-300 hover:border-royal text-ink text-xs font-bold rounded-xl px-3.5 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer transition">
+              <option value="east_cairo">East Cairo (New Cairo &amp; Mostakbal — vs. SODIC East)</option>
+              <option value="west_cairo">West Cairo (Sheikh Zayed &amp; New Zayed — vs. SODIC West)</option>
+              <option value="north_coast">North Coast (Ras El Hekma &amp; Sidi Heneish — vs. June)</option>
+              <option value="spine_axis">New Cairo — The Spine Axis (Commercial &amp; Mixed-Use)</option>
+            </select>
+            <svg class="w-4 h-4 text-slate-500 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+
+          <!-- Proactive Upcoming Launch Alert Trigger -->
+          <button type="button" onclick="openLaunchPopup(true)"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-crimsonExec border border-red-200 text-xs font-bold transition shrink-0">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-crimsonExec"></span>
+            </span>
+            <span>🔔 4 Launch Alerts</span>
+          </button>
+
+          <!-- Arabic Executive Mode Toggle -->
+          <button id="arToggleBtn" type="button" onclick="toggleArabicMode()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-ar font-bold transition shrink-0">
+            <span id="arToggleLabel">عربي / EN: مفعّل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Horizontal 5-Tab Navigation Bar -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Dashboard Tabs">
+        <button type="button" data-tab="pulse" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+          <span>Daily Pulse &amp; Demand</span>
+          <span class="ar-inline text-[11px] opacity-80">(النبض والطلب)</span>
+        </button>
+        <button type="button" data-tab="wargame" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+          <span>Competitor War-Game</span>
+          <span class="ar-inline text-[11px] opacity-80">(محاكاة المنافسين)</span>
+        </button>
+        <button type="button" data-tab="simulator" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+          <span>AI Decision Simulator</span>
+          <span class="ar-inline text-[11px] opacity-80">(محاكي القرارات)</span>
+        </button>
+        <button type="button" data-tab="prescriptions" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+          <span>AI Prescriptions</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amberExec font-extrabold">6</span>
+        </button>
+        <button type="button" data-tab="radar" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+          <span>Radar &amp; Egypt Developers Blogs</span>
+          <span class="ar-inline text-[11px] opacity-80">(الرادار والمدونات)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DAILY PULSE & MARKET DEMAND                                  -->
+    <!-- =================================================================== -->
+    <section id="tab-pulse" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-royal">Executive Morning Briefing • Dec 2, 2026</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+            Daily Pulse &amp; Market Demand — <span class="client-bind text-royal">East Horizon Residences</span>
+          </h1>
+          <p class="ar-block text-xs text-slate-600 mt-1">
+            الجرعة اليومية التنفيذية: ملخص أداء اليوم + التعداد السكاني المستهدف وحجم الشراء اليومي والشهري التقريبي في المحور العقاري.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emeraldExec border border-emerald-200 self-start md:self-auto">
+          Isolated Private Vault • Zero Data Leakage
+        </span>
+      </div>
+
+      <!-- ROW 1: 4 Crisp White KPI Cards (Jet-Black Numbers) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="exec-card rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-500">Today's Qualified Demand</div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span id="kpiDemand" class="text-3xl font-extrabold text-ink tabular-nums">94</span>
+            <span id="kpiDemandBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emeraldExec border border-emerald-200">+19% vs Avg</span>
+          </div>
+          <div id="kpiDemandSub" class="text-xs text-slate-500 mt-2">412 raw inquiries • 77% noise filtered</div>
+        </div>
+
+        <div class="exec-card rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-500">Today's Ad Spend &amp; True CAC</div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span id="kpiCac" class="text-3xl font-extrabold text-ink tabular-nums">EGP 41.2K</span>
+            <span id="kpiCacBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emeraldExec border border-emerald-200">-14% CAC</span>
+          </div>
+          <div id="kpiCacSub" class="text-xs text-slate-500 mt-2">Daily Spend: EGP 165K (Meta + Snap + Google)</div>
+        </div>
+
+        <div class="exec-card rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-500">Active Pipeline &amp; Daily Reservations</div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span id="kpiPipe" class="text-3xl font-extrabold text-ink tabular-nums">EGP 44.5M</span>
+            <span id="kpiPipeBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-royal border border-blue-200">5 Units Today</span>
+          </div>
+          <div id="kpiPipeSub" class="text-xs text-slate-500 mt-2">Active 30-Day Pipeline: EGP 318M</div>
+        </div>
+
+        <div class="exec-card rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-500">AI Sales Health &amp; Conversion Index</div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span id="kpiHealth" class="text-3xl font-extrabold text-ink tabular-nums">84<span class="text-lg text-slate-400 font-bold">/100</span></span>
+            <span id="kpiHealthBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigoExec border border-indigo-200">Top Quartile</span>
+          </div>
+          <div id="kpiHealthSub" class="text-xs text-slate-500 mt-2">Dead CRM Resurrected Today: 19 Buyers</div>
+        </div>
+      </div>
+
+      <!-- ROW 2 (NEW DEDICATED MODULE): Catchment Population & Daily/Monthly Buyer Velocity -->
+      <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-ink">Catchment Population &amp; Daily/Monthly Buyer Velocity</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigoExec border border-indigo-200">
+                Data by M Market Sizing Model • Estimated Benchmarks
+              </span>
+            </div>
+            <p class="ar-block text-xs text-slate-600 mt-1">
+              التعداد السكاني المستهدف وحجم الشراء اليومي والشهري التقريبي في المحور العقاري، لمساعدة الـ CEO على رؤية حجم السوق الحقيقي وحصته منه.
+            </p>
+          </div>
+          <span id="demoAxisTag" class="text-xs font-bold text-royal bg-blue-50 px-3 py-1 rounded-lg border border-blue-200 shrink-0">East Cairo Axis</span>
+        </div>
+
+        <!-- 4 High-Contrast Demographic & Velocity Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">Target Catchment Population</div>
+            <div class="ar-block text-[11px] text-slate-500">التعداد السكاني المستهدف</div>
+            <div id="demoPopVal" class="text-2xl font-extrabold text-ink tabular-nums mt-2">1.85M Residents</div>
+            <div id="demoPopSub" class="text-xs font-semibold text-royal mt-1">410K Target A/A+ Households</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">Estimated Active Buyers / Day</div>
+            <div class="ar-block text-[11px] text-slate-500">حجم الشراء والطلب اليومي</div>
+            <div id="demoDayVal" class="text-2xl font-extrabold text-ink tabular-nums mt-2">~145 Buyers / Day</div>
+            <div id="demoDaySub" class="text-xs font-semibold text-emeraldExec mt-1">~36 Closed Units / Day across axis</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">Estimated Active Buyers / Month</div>
+            <div class="ar-block text-[11px] text-slate-500">حجم الشراء والطلب الشهري</div>
+            <div id="demoMonthVal" class="text-2xl font-extrabold text-ink tabular-nums mt-2">~4,350 Buyers / Mo</div>
+            <div id="demoMonthSub" class="text-xs font-semibold text-indigoExec mt-1">~1,080 Closings (EGP 11.4B est.)</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-xs font-bold text-slate-600">Your Capture Share &amp; AI Upside</div>
+            <div class="ar-block text-[11px] text-slate-600">حصتك من السوق وفرصة النمو</div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="demoShareVal" class="text-2xl font-extrabold text-ink tabular-nums">4.8% Share</span>
+            </div>
+            <div id="demoShareSub" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emeraldExec">
+              AI Upside: +3.1% achievable
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Side-by-Side Chart.js Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <!-- Chart A: Daily vs Monthly Active Buyer Velocity Trend -->
+          <div class="lg:col-span-7 p-4 rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-ink">Active Buyer Velocity Trend (Market Total vs. Captured)</h3>
+                <p class="text-[11px] text-slate-500">Monthly estimated active buyers across axis vs. your captured qualified demand</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">6-Month Trend</span>
+            </div>
+            <div class="relative h-60 w-full">
+              <canvas id="velocityTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart B: Buyer Persona & Demographics Split -->
+          <div class="lg:col-span-5 p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-ink">Buyer Persona &amp; Demographics Split</h3>
+              <p class="text-[11px] text-slate-500">Estimated active demand composition in selected Egyptian axis</p>
+            </div>
+            <div class="relative h-56 w-full my-2">
+              <canvas id="personaChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Daily Executive Summary ("Today's Pulse -> Tomorrow's Priority") -->
+      <div class="exec-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-royal">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-blue-50 text-royal">Today's Pulse → Tomorrow's Priority</span>
+            <span id="summaryYesterday" class="text-xs font-semibold text-slate-500">Yesterday: 4 Closings (EGP 36.2M)</span>
+          </div>
+          <p id="summaryHeadline" class="text-sm font-bold text-ink">
+            GCC Expat Snapchat campaigns outperformed broad Meta by 3.4x today, while 19 dormant CRM buyers re-engaged with zero ad spend. Priority for tomorrow: deploy stepped 8% DP defense before rival launch in 14 days.
+          </p>
+          <p id="summaryAr" class="ar-block text-xs text-slate-600">
+            ملخص اليوم: إعلانات مصريين الخليج حققت 3.4 ضعف معدل الإغلاق، وأحيينا 19 عميل قديم من الـ CRM ببلاش. أولوية بكرة: تجهيز رد استباقي قبل طرح المنافس خلال 14 يوم.
+          </p>
+        </div>
+        <button type="button" onclick="switchTab('prescriptions')"
+          class="px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm shrink-0">
+          Open 6 AI Prescriptions →
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: COMPETITOR WAR-GAME                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-wargame" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-crimsonExec">Competitive Counter-Move Engine</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+          Competitor War-Game <span class="ar-inline text-lg text-royal">(لو المنافس عمل كذا، نرد بإيه؟)</span>
+        </h1>
+        <p class="ar-block text-xs text-slate-600 mt-1">
+          اختار حركة أي منافس في السوق المصري أو ابنِ سيناريو مخصص، وشوف الخسارة المتوقعة لو ما اتحركتش و3 ردود ذكية جاهزة للتحميل في المحاكي.
+        </p>
+      </div>
+
+      <!-- Preset Scenarios + Custom Builder -->
+      <div class="exec-card rounded-2xl p-5 space-y-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Select Preset Competitor Move</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <button type="button" data-war="sodic_dp" onclick="selectWarScenario('sodic_dp')"
+            class="war-preset text-left p-4 rounded-xl border transition bg-white border-slate-200 hover:border-royal">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-crimsonExec border border-red-200">PAYMENT SHOCK</span>
+              <span class="text-[11px] font-bold text-slate-500">SODIC East / West</span>
+            </div>
+            <div class="text-sm font-extrabold text-ink">Drops Down Payment to 5% over 10 Years</div>
+            <p class="ar-block text-[11px] text-slate-600 mt-1">سوديك خفضت المقدم لـ 5% ومدّت الأقساط 10 سنين.</p>
+          </button>
+
+          <button type="button" data-war="tmg_cash" onclick="selectWarScenario('tmg_cash')"
+            class="war-preset text-left p-4 rounded-xl border transition bg-white border-slate-200 hover:border-royal">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-50 text-amberExec border border-amber-200">CASH DISCOUNT BLITZ</span>
+              <span class="text-[11px] font-bold text-slate-500">TMG (Madinaty / Noor)</span>
+            </div>
+            <div class="text-sm font-extrabold text-ink">Launches High-Cash-Discount Flash Campaign</div>
+            <p class="ar-block text-[11px] text-slate-600 mt-1">طلعت مصطفى أطلقت حملة خصم كاش فوري قوية.</p>
+          </button>
+
+          <button type="button" data-war="mv_ph_broker" onclick="selectWarScenario('mv_ph_broker')"
+            class="war-preset text-left p-4 rounded-xl border transition bg-white border-slate-200 hover:border-royal">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-indigo-50 text-indigoExec border border-indigo-200">BROKER + OOH BLITZ</span>
+              <span class="text-[11px] font-bold text-slate-500">Mountain View / Palm Hills</span>
+            </div>
+            <div class="text-sm font-extrabold text-ink">Raises Broker Commission +1.5% + Heavy OOH/Digital</div>
+            <p class="ar-block text-[11px] text-slate-600 mt-1">ماونتن فيو / بالم هيلز رفعوا عمولة البروكرز +1.5% مع حملة ضخمة.</p>
+          </button>
+        </div>
+
+        <!-- Custom Competitor Move Builder -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Or Build Custom Competitor Move</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Competitor</label>
+              <select id="customComp" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-ink focus:outline-none focus:border-royal">
+                <option value="SODIC">SODIC</option>
+                <option value="Palm Hills">Palm Hills</option>
+                <option value="Emaar Misr">Emaar Misr</option>
+                <option value="TMG">TMG</option>
+                <option value="Mountain View">Mountain View</option>
+                <option value="Ora">Ora Developers</option>
+                <option value="Tatweer Misr">Tatweer Misr</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Competitor DP %</label>
+              <input id="customDp" type="number" min="0" max="25" value="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-ink tabular-nums focus:outline-none focus:border-royal" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Installment Years</label>
+              <input id="customYrs" type="number" min="5" max="12" value="10" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-ink tabular-nums focus:outline-none focus:border-royal" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Price Change %</label>
+              <input id="customPrice" type="number" min="-15" max="15" value="-5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-ink tabular-nums focus:outline-none focus:border-royal" />
+            </div>
+            <button type="button" onclick="runCustomWar()" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Simulate Threat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Assessment Panel ("If You Do Nothing") -->
+      <div class="exec-card rounded-2xl p-5 border-l-4 border-l-crimsonExec">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimsonExec">Impact Assessment — If You Do Nothing</span>
+            <h2 id="warTitle" class="text-base sm:text-lg font-extrabold text-ink mt-0.5">SODIC East / West: Drops Down Payment to 5% over 10 Years</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-50 text-crimsonExec border border-red-200">90-Day Exposure</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-red-50/50 border border-red-200">
+            <div class="text-xs font-bold text-slate-600">Projected Lost Units (90 Days)</div>
+            <div id="warLostUnits" class="text-3xl font-extrabold text-ink tabular-nums mt-1">-14 Units</div>
+            <div class="text-xs font-semibold text-crimsonExec mt-1">Buyer diversion to rival plan</div>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50/50 border border-red-200">
+            <div class="text-xs font-bold text-slate-600">Projected Lost Revenue</div>
+            <div id="warLostRev" class="text-3xl font-extrabold text-ink tabular-nums mt-1">EGP 118M</div>
+            <div class="text-xs font-semibold text-crimsonExec mt-1">Unmitigated quarterly shortfall</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div class="text-xs font-bold text-slate-600">Projected CAC Increase</div>
+            <div id="warCacJump" class="text-3xl font-extrabold text-ink tabular-nums mt-1">+26%</div>
+            <div class="text-xs font-semibold text-amberExec mt-1">Due to rising Meta/Snap CPMs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 AI Counter-Strategy Cards -->
+      <div class="space-y-3">
+        <h2 class="text-base font-extrabold text-ink">AI Chief of Staff Counter-Strategies <span class="ar-inline text-royal">(بدائل الرد الذكي)</span></h2>
+        <div id="warCountersGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: AI DECISION SIMULATOR                                        -->
+    <!-- =================================================================== -->
+    <section id="tab-simulator" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-royal">What-If Financial &amp; Sales Engine</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+            AI Decision Simulator <span class="ar-inline text-lg text-royal">(محاكي القرارات)</span>
+          </h1>
+          <p class="ar-block text-xs text-slate-600 mt-1">
+            اختبر أي تعديل في المقدم أو سنوات القسط أو السعر أو الإعلانات وشوف النتيجة الفورية على المبيعات والكاش فلو وهامش الربح.
+          </p>
+        </div>
+        <button type="button" onclick="resetSimulator()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-ink border border-slate-300 text-xs font-bold transition self-start md:self-auto">
+          Reset to Baseline
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: 6 Interactive Sliders -->
+        <div class="lg:col-span-5 exec-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Decision Levers</span>
+            <span id="simTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-royal border border-blue-200">Baseline</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">1. Down Payment % <span class="ar-inline text-slate-500">(المقدم)</span></span>
+              <span id="valDp" class="font-extrabold text-ink tabular-nums">10%</span>
+            </div>
+            <input id="slDp" type="range" min="0" max="25" step="1" value="10" class="exec-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">2. Installment Years <span class="ar-inline text-slate-500">(سنوات القسط)</span></span>
+              <span id="valYrs" class="font-extrabold text-ink tabular-nums">8 yrs</span>
+            </div>
+            <input id="slYrs" type="range" min="5" max="12" step="1" value="8" class="exec-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">3. Unit Price Adjustment % <span class="ar-inline text-slate-500">(تعديل السعر)</span></span>
+              <span id="valPrice" class="font-extrabold text-ink tabular-nums">0%</span>
+            </div>
+            <input id="slPrice" type="range" min="-10" max="15" step="1" value="0" class="exec-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">4. Monthly Ad Spend <span class="ar-inline text-slate-500">(ميزانية الإعلانات)</span></span>
+              <span id="valAd" class="font-extrabold text-ink tabular-nums">EGP 5M</span>
+            </div>
+            <input id="slAd" type="range" min="1" max="25" step="1" value="5" class="exec-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">5. Top Broker Commission Tier % <span class="ar-inline text-slate-500">(عمولة البروكرز)</span></span>
+              <span id="valBroker" class="font-extrabold text-ink tabular-nums">3.0%</span>
+            </div>
+            <input id="slBroker" type="range" min="2.5" max="6.0" step="0.25" value="3.0" class="exec-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-slate-700">6. Dormant CRM AI Reactivation % <span class="ar-inline text-slate-500">(إحياء الـ CRM)</span></span>
+              <span id="valCrm" class="font-extrabold text-emeraldExec tabular-nums">20%</span>
+            </div>
+            <input id="slCrm" type="range" min="0" max="100" step="10" value="20" class="exec-slider" />
+          </div>
+        </div>
+
+        <!-- Right: Live Output KPIs + Chart + Verdict -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="exec-card rounded-xl p-4">
+              <div class="text-[11px] font-bold text-slate-500">Projected 90-Day Sales</div>
+              <div id="outSales" class="text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-1">EGP 540M</div>
+              <div id="outSalesDelta" class="text-[11px] font-bold text-slate-400 mt-0.5">Baseline</div>
+            </div>
+            <div class="exec-card rounded-xl p-4">
+              <div class="text-[11px] font-bold text-slate-500">Cash Collected Day-1</div>
+              <div id="outCash" class="text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-1">EGP 54.0M</div>
+              <div id="outCashDelta" class="text-[11px] font-bold text-slate-400 mt-0.5">Baseline</div>
+            </div>
+            <div class="exec-card rounded-xl p-4">
+              <div class="text-[11px] font-bold text-slate-500">Net Margin %</div>
+              <div id="outMargin" class="text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-1">25.5%</div>
+              <div id="outMarginDelta" class="text-[11px] font-bold text-slate-400 mt-0.5">0.0 pts</div>
+            </div>
+            <div class="exec-card rounded-xl p-4">
+              <div class="text-[11px] font-bold text-slate-500">Projected Units Closed</div>
+              <div id="outUnits" class="text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-1">64 Units</div>
+              <div id="outUnitsDelta" class="text-[11px] font-bold text-slate-400 mt-0.5">Baseline</div>
+            </div>
+          </div>
+
+          <div class="exec-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Baseline vs. Competitor Threat vs. Your AI Strategy</h3>
+              <span class="text-[11px] font-semibold text-slate-400">Live Model</span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="simChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Chief of Staff Interactive Console -->
+      <div class="exec-card rounded-2xl p-5 space-y-3.5 border-l-4 border-l-indigoExec">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">✦ AI Chief of Staff Console <span class="ar-inline text-royal">(اسأل مستشارك الذكي)</span></h3>
+          <p class="text-xs text-slate-500">Type any question in Arabic or English, or click a quick executive prompt below.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="askChief('لو صوديك نزلت مقدم 5% أرد بإيه؟')"
+            class="px-3 py-1.5 rounded-xl text-xs font-ar font-bold bg-slate-100 hover:bg-blue-50 text-ink hover:text-royal border border-slate-200 transition">
+            "لو صوديك نزلت مقدم 5% أرد بإيه؟"
+          </button>
+          <button type="button" onclick="askChief('How to raise cash flow without cutting price?')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-ink hover:text-royal border border-slate-200 transition">
+            "How to raise cash flow without cutting price?"
+          </button>
+          <button type="button" onclick="askChief('إزاي ننعش داتا العملاء القديمة؟')"
+            class="px-3 py-1.5 rounded-xl text-xs font-ar font-bold bg-slate-100 hover:bg-blue-50 text-ink hover:text-royal border border-slate-200 transition">
+            "إزاي ننعش داتا العملاء القديمة؟"
+          </button>
+          <button type="button" onclick="askChief('Best move for The Spine commercial units?')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-ink hover:text-royal border border-slate-200 transition">
+            "Best move for The Spine commercial units?"
+          </button>
+        </div>
+
+        <form onsubmit="submitChiefForm(event)" class="flex gap-2">
+          <input id="chiefInput" type="text" placeholder="Ask AI Chief of Staff in Arabic or English..."
+            class="flex-1 bg-slate-50 border border-slate-300 focus:border-royal rounded-xl px-4 py-2.5 text-xs sm:text-sm text-ink focus:outline-none" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+            Analyze
+          </button>
+        </form>
+
+        <div id="chiefOutput" class="hidden p-4 rounded-xl bg-slate-50 border border-blue-200 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="chiefTitle" class="text-xs font-extrabold uppercase tracking-wider text-royal"></span>
+            <button type="button" onclick="applyChiefRec()"
+              class="px-3 py-1.5 rounded-lg bg-emeraldExec hover:bg-emerald-700 text-white text-xs font-bold transition">
+              Apply AI Recommendation to Sliders ↑
+            </button>
+          </div>
+          <p id="chiefEn" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+          <p id="chiefAr" class="font-ar text-xs text-slate-700 pt-2 border-t border-slate-200" dir="rtl"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: AI PRESCRIPTIONS                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-prescriptions" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldExec">Painkiller Actions • Daily &amp; Weekly Execution</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+          AI Prescriptions <span class="ar-inline text-lg text-royal">(الروشتة اليومية والأسبوعية)</span>
+        </h1>
+        <p class="ar-block text-xs text-slate-600 mt-1">
+          قرارات فورية مبنية على إشارات Data by M؛ اضغط على أي روشتة لاختبار عائدها المالي في محاكي القرارات.
+        </p>
+      </div>
+
+      <div id="prescriptionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: DATA BY M RADAR & EGYPT DEVELOPERS BLOGS HUB                 -->
+    <!-- =================================================================== -->
+    <section id="tab-radar" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-indigoExec">Market Intelligence &amp; Developer Content Feed</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+          Data by M Radar &amp; Egypt Developers Blogs Hub <span class="ar-inline text-lg text-royal">(رادار السوق ومدونات شركات العقارات)</span>
+        </h1>
+        <p class="ar-block text-xs text-slate-600 mt-1">
+          رصد حي لإشارات السوق المصري + مركز شامل لمدونات وأخبار وتحليلات أكبر شركات التطوير العقاري في مصر.
+        </p>
+      </div>
+
+      <!-- Section A: Live Market Signal Radar (4 Compact White Signal Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="exec-card rounded-2xl p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Ad Spend Velocity (Axis)</div>
+          <div id="radAdVel" class="text-2xl font-extrabold text-ink tabular-nums mt-1">+24% WoW</div>
+          <div class="text-xs font-semibold text-amberExec mt-1">Meta CPMs rising pre-launch</div>
+        </div>
+        <div class="exec-card rounded-2xl p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Payment Plan Pressure Index</div>
+          <div id="radPayIdx" class="text-2xl font-extrabold text-ink tabular-nums mt-1">78 / 100</div>
+          <div class="text-xs font-semibold text-crimsonExec mt-1">High 9–10 yr competition</div>
+        </div>
+        <div class="exec-card rounded-2xl p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Top Buyer Objection (NLP)</div>
+          <div class="text-xl font-extrabold text-ink mt-1">Quarterly Ceiling</div>
+          <div class="text-xs font-semibold text-royal mt-1">68% focus on EGP &lt;185K/Q</div>
+        </div>
+        <div class="exec-card rounded-2xl p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Broker Inventory Speed</div>
+          <div id="radBrkSpd" class="text-2xl font-extrabold text-ink tabular-nums mt-1">16.5 Days</div>
+          <div class="text-xs font-semibold text-emeraldExec mt-1">2BR units moving 2.1x faster</div>
+        </div>
+      </div>
+
+      <!-- Section B: Egypt Real Estate Developers Blogs & Intelligence Feed -->
+      <div class="exec-card rounded-2xl p-5 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-ink">Egypt Real Estate Developers Blogs &amp; Intelligence Feed</h2>
+            <p class="ar-block text-xs text-slate-600 mt-0.5">مدونات وأخبار ومشاريع أكبر شركات العقارات في مصر — محللة بذكاء Data by M.</p>
+          </div>
+          <!-- Instant Search Input -->
+          <div class="relative w-full lg:w-72">
+            <input id="blogSearch" type="text" placeholder="Search developer, project, or topic..."
+              class="w-full bg-slate-50 border border-slate-300 focus:border-royal rounded-xl pl-9 pr-3 py-2 text-xs font-medium text-ink focus:outline-none" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Developer & Topic Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" id="blogFilterPills">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 8+ Developer Blog Cards Grid -->
+        <div id="blogsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PROACTIVE UPCOMING LAUNCH POP-UP ==================== -->
+  <div id="launchPopup" class="fixed bottom-5 right-5 z-50 w-[92vw] max-w-md bg-white rounded-2xl border border-slate-200 border-l-4 border-l-crimsonExec shadow-2xl p-5 transform translate-y-8 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-red-50 text-crimsonExec border border-red-200">
+          Upcoming Launch Alert
+        </span>
+        <span id="popCounter" class="text-[11px] font-bold text-slate-400">1 / 4</span>
+      </div>
+      <button type="button" onclick="dismissLaunchPopup()" class="text-slate-400 hover:text-ink text-xs font-bold px-1.5 py-0.5 rounded hover:bg-slate-100">
+        ✕
+      </button>
+    </div>
+
+    <h3 id="popTitle" class="text-sm sm:text-base font-extrabold text-ink mt-2.5 leading-snug"></h3>
+    <p id="popBody" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+    <p id="popAr" class="font-ar text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-2.5 mt-2.5" dir="rtl"></p>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="prepareFromPopup()"
+        class="px-3.5 py-2 rounded-xl bg-crimsonExec hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">
+        Prepare Counter-Strategy →
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="nextLaunchAlert()"
+          class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition">
+          Next Alert
+        </button>
+        <button type="button" onclick="dismissLaunchPopup()"
+          class="px-2.5 py-2 rounded-xl text-slate-500 hover:text-ink text-xs font-semibold transition">
+          Dismiss
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXECUTIVE BLOG BRIEF MODAL ==================== -->
+  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalDevTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"></span>
+            <span id="modalAxisTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600"></span>
+            <span id="modalMeta" class="text-xs text-slate-400"></span>
+          </div>
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-ink"></h2>
+          <p id="modalArTitle" class="font-ar text-sm font-bold text-royal mt-1" dir="rtl"></p>
+        </div>
+        <button type="button" onclick="closeBlogModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 font-bold">✕</button>
+      </div>
+
+      <div id="modalMetricBar" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-ink"></div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Key Executive Takeaways</h4>
+        <ul id="modalBullets" class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"></ul>
+      </div>
+
+      <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-1">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-royal">Data by M AI Verdict</div>
+        <p id="modalVerdict" class="text-sm font-semibold text-ink"></p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeBlogModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition">Close</button>
+        <button id="modalSimBtn" type="button" class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-xs font-bold transition">Simulate Impact →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMsg">Updated</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. EGYPTIAN MARKET AXES TELEMETRY & DEMOGRAPHICS
+    const AXES = {
+      east_cairo: {
+        label: 'East Cairo Axis',
+        defaultClient: 'East Horizon Residences',
+        kpi: { demand: 94, demandBadge: '+19% vs Avg', demandSub: '412 raw inquiries • 77% noise filtered', cac: 'EGP 41.2K', cacBadge: '-14% CAC', cacSub: 'Daily Spend: EGP 165K (Meta + Snap + Google)', pipe: 'EGP 44.5M', pipeBadge: '5 Units Today', pipeSub: 'Active 30-Day Pipeline: EGP 318M', health: 84, healthBadge: 'Top Quartile', healthSub: 'Dead CRM Resurrected Today: 19 Buyers' },
+        demo: { pop: '1.85M Residents', popSub: '410K Target A/A+ Households', day: '~145 Buyers / Day', daySub: '~36 Closed Units / Day across axis', month: '~4,350 Buyers / Mo', monthSub: '~1,080 Closings (EGP 11.4B est.)', share: '4.8% Share', upside: 'AI Upside: +3.1% achievable' },
+        trendLabels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        trendMarket: [3750, 3920, 4050, 4180, 4290, 4350],
+        trendCaptured: [155, 168, 179, 191, 202, 218],
+        persona: [44, 24, 23, 9],
+        base: { sales90: 540, cash1: 54.0, margin: 25.5, units: 64 },
+        radar: { adVel: '+24% WoW', payIdx: '78 / 100', brkSpd: '16.5 Days' }
+      },
+      west_cairo: {
+        label: 'West Cairo Axis',
+        defaultClient: 'Zayed Crest Villas',
+        kpi: { demand: 78, demandBadge: '+15% vs Avg', demandSub: '340 raw inquiries • 77% noise filtered', cac: 'EGP 44.8K', cacBadge: '-11% CAC', cacSub: 'Daily Spend: EGP 142K (Google + Snap + Meta)', pipe: 'EGP 38.0M', pipeBadge: '4 Units Today', pipeSub: 'Active 30-Day Pipeline: EGP 274M', health: 81, healthBadge: 'Strong', healthSub: 'Dead CRM Resurrected Today: 15 Buyers' },
+        demo: { pop: '1.32M Residents', popSub: '295K Target A/A+ Households', day: '~110 Buyers / Day', daySub: '~27 Closed Units / Day across axis', month: '~3,300 Buyers / Mo', monthSub: '~810 Closings (EGP 9.1B est.)', share: '5.2% Share', upside: 'AI Upside: +2.8% achievable' },
+        trendLabels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        trendMarket: [2850, 2940, 3020, 3150, 3220, 3300],
+        trendCaptured: [132, 141, 150, 160, 168, 179],
+        persona: [48, 22, 21, 9],
+        base: { sales90: 465, cash1: 48.5, margin: 26.8, units: 52 },
+        radar: { adVel: '+18% WoW', payIdx: '72 / 100', brkSpd: '19.0 Days' }
+      },
+      north_coast: {
+        label: 'North Coast Axis',
+        defaultClient: 'Sidi Heneish Lagoon',
+        kpi: { demand: 118, demandBadge: '+31% vs Avg', demandSub: '520 raw inquiries • 77% noise filtered', cac: 'EGP 47.5K', cacBadge: '-9% CAC', cacSub: 'Daily Spend: EGP 210K (GCC Snap + Google)', pipe: 'EGP 64.0M', pipeBadge: '6 Units Today', pipeSub: 'Active 30-Day Pipeline: EGP 412M', health: 89, healthBadge: 'Peak Velocity', healthSub: 'Dead CRM Resurrected Today: 24 Buyers' },
+        demo: { pop: '2.40M Investor Pool', popSub: 'Seasonal & GCC Cross-Border Buyers', day: '~185 Buyers / Day', daySub: '~44 Closed Units / Day across coast', month: '~5,550 Buyers / Mo', monthSub: '~1,320 Closings (EGP 16.2B est.)', share: '4.1% Share', upside: 'AI Upside: +3.6% achievable' },
+        trendLabels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        trendMarket: [6100, 5800, 4900, 5100, 5350, 5550],
+        trendCaptured: [215, 204, 188, 198, 214, 229],
+        persona: [26, 36, 34, 4],
+        base: { sales90: 690, cash1: 82.0, margin: 28.2, units: 76 },
+        radar: { adVel: '+39% WoW', payIdx: '69 / 100', brkSpd: '13.5 Days' }
+      },
+      spine_axis: {
+        label: 'New Cairo — The Spine Axis',
+        defaultClient: 'The Spine Business Hub',
+        kpi: { demand: 86, demandBadge: '+17% vs Avg', demandSub: '365 raw inquiries • 76% noise filtered', cac: 'EGP 43.0K', cacBadge: '-12% CAC', cacSub: 'Daily Spend: EGP 150K (Google + LinkedIn)', pipe: 'EGP 41.0M', pipeBadge: '4 Units Today', pipeSub: 'Active 30-Day Pipeline: EGP 290M', health: 82, healthBadge: 'High Yield', healthSub: 'Dead CRM Resurrected Today: 17 Buyers' },
+        demo: { pop: '680K Daily Catchment', popSub: 'Corporate, Medical & Retail Investors', day: '~95 Buyers / Day', daySub: '~22 Closed Commercial Units / Day', month: '~2,850 Buyers / Mo', monthSub: '~660 Closings (EGP 7.8B est.)', share: '5.6% Share', upside: 'AI Upside: +3.4% achievable' },
+        trendLabels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        trendMarket: [2400, 2480, 2560, 2670, 2760, 2850],
+        trendCaptured: [118, 126, 134, 144, 152, 161],
+        persona: [12, 34, 16, 38],
+        base: { sales90: 495, cash1: 59.0, margin: 24.8, units: 58 },
+        radar: { adVel: '+27% WoW', payIdx: '74 / 100', brkSpd: '18.0 Days' }
+      }
+    };
+
+    // 2. PROACTIVE UPCOMING LAUNCH ALERTS
+    const LAUNCH_ALERTS = [
+      {
+        title: 'Upcoming Launch in 14 Days: SODIC East New Phase',
+        body: 'Rumored 5% Down Payment / 9-Yr Plan detected via broker pulse & ad signals. Prepare counter-offer now to protect ~18% of your monthly buyer pipeline.',
+        ar: 'تنبيه طرح قادم خلال 14 يوم: مرحلة جديدة في صوديك إيست بمقدم متوقع 5% على 9 سنين — جهّز ردك الاستباقي لحماية 18% من مبيعات الشهر.',
+        warKey: 'sodic_dp'
+      },
+      {
+        title: 'Upcoming Launch in 9 Days: Palm Hills New Cairo Signature Release',
+        body: 'Search velocity jumped +42% this week. Meta & Snapchat CPMs in East Cairo are projected to rise +22% during launch week.',
+        ar: 'تنبيه خلال 9 أيام: طرح جديد لبالم هيلز التجمع؛ حجم البحث قفز +42% وتكلفة الإعلانات متوقع ترتفع 22% الأسبوع القادم.',
+        warKey: 'mv_ph_broker'
+      },
+      {
+        title: 'Upcoming Launch in 11 Days: The Spine Axis Grade-A Offices',
+        body: 'Direct commercial competitor launching at EGP 145K/sqm with 7-Yr installments. Activate dormant commercial investors ahead of launch.',
+        ar: 'تنبيه خلال 11 يوم: طرح مكاتب إدارية على محور The Spine بسعر 145 ألف للمتر على 7 سنين — نشّط عملاء الـ CRM قبل الطرح.',
+        warKey: 'tmg_cash'
+      },
+      {
+        title: 'Upcoming Launch in 18 Days: SODIC West (Karmell Ext.) & Ora ZED Push',
+        body: 'Heavy GCC expat targeting detected across Meta & Snap Ad Libraries. Lock high-intent West Cairo buyers early.',
+        ar: 'تنبيه خلال 18 يوم: حملة قوية لـ SODIC West وOra ZED تستهدف مصريين الخليج — احسم الصفقات الجادة مبكراً.',
+        warKey: 'sodic_dp'
+      }
+    ];
+
+    // 3. COMPETITOR WAR-GAME SCENARIOS
+    const WAR_SCENARIOS = {
+      sodic_dp: {
+        title: 'SODIC East / West: Drops Down Payment to 5% over 10 Years',
+        lostUnits: '-14 Units', lostRev: 'EGP 118M', cacJump: '+26%',
+        counters: [
+          { tag: 'OPTION A • MARGIN SAFE', badge: 'bg-emerald-50 text-emeraldExec border-emerald-200', title: 'Protect Margin via Flex-Balloon Plan (8% DP / 9 Yrs)', desc: 'Avoid cutting DP to 5% project-wide. Offer 8% DP + 9-year stepped plan strictly on slow-moving inventory.', rec: '+EGP 104M Recovered', params: { dp: 8, yrs: 9, price: 0, ad: 6, broker: 3.25, crm: 80, tag: 'Counter: Flex-Balloon' } },
+          { tag: 'OPTION B • ZERO AD SPEND', badge: 'bg-blue-50 text-royal border-blue-200', title: 'Dormant CRM Zero-Ad-Spend Blitz (100% Reactivation)', desc: 'Bypass rising Meta CPMs by auto-matching 1,400+ dormant CRM leads to your flexible payment schedule.', rec: '+EGP 92M Recovered', params: { dp: 10, yrs: 9, price: 0, ad: 4, broker: 3.0, crm: 100, tag: 'Counter: CRM Blitz' } },
+          { tag: 'OPTION C • BROKER LOCK', badge: 'bg-indigo-50 text-indigoExec border-indigo-200', title: 'Top-10% Broker Priority Incentive (+1.0% Tier)', desc: 'Lock top closing brokerages with a selective 4.0% tier on 3BR/Villas + instant live inventory sync.', rec: '+EGP 112M Recovered', params: { dp: 9, yrs: 9, price: 0, ad: 5, broker: 4.0, crm: 60, tag: 'Counter: Broker Lock' } }
+        ]
+      },
+      tmg_cash: {
+        title: 'TMG (Madinaty / Noor): Launches High-Cash-Discount Flash Campaign',
+        lostUnits: '-11 Units', lostRev: 'EGP 94M', cacJump: '+19%',
+        counters: [
+          { tag: 'OPTION A • RECOMMENDED', badge: 'bg-emerald-50 text-emeraldExec border-emerald-200', title: 'Target GCC Cash Buyers with 15% DP + Value-Add Finishing', desc: 'Protect headline price per sqm while winning expat buyers via finishing pack instead of deep cash cuts.', rec: '+EGP 88M Recovered', params: { dp: 15, yrs: 7, price: 0, ad: 7, broker: 3.0, crm: 80, tag: 'Counter: GCC Cash' } },
+          { tag: 'OPTION B • TACTICAL MATCH', badge: 'bg-amber-50 text-amberExec border-amber-200', title: 'Selective -3% Early-Closing Incentive on Ready Units', desc: 'Offer surgical -3% incentive strictly for 20% upfront cash closings within 14 days.', rec: '+EGP 96M Recovered', params: { dp: 20, yrs: 6, price: -3, ad: 6, broker: 3.25, crm: 70, tag: 'Counter: Cash Match' } },
+          { tag: 'OPTION C • AFFORDABILITY PIVOT', badge: 'bg-blue-50 text-royal border-blue-200', title: 'Capture Installment-Driven Families (9-Yr Plan)', desc: 'While TMG chases cash buyers, capture monthly-installment families with 9-year affordability.', rec: '+EGP 81M Recovered', params: { dp: 10, yrs: 9, price: 1, ad: 5, broker: 3.5, crm: 90, tag: 'Counter: Family Pivot' } }
+        ]
+      },
+      mv_ph_broker: {
+        title: 'Mountain View / Palm Hills: Raises Broker Commission +1.5% + Heavy Blitz',
+        lostUnits: '-16 Units', lostRev: 'EGP 132M', cacJump: '+31%',
+        counters: [
+          { tag: 'OPTION A • SURGICAL BROKER', badge: 'bg-emerald-50 text-emeraldExec border-emerald-200', title: 'Reward Top-8 Closing Brokerages Only (4.25% Tier)', desc: 'Do not overpay low-conversion agencies. Reward only your Top-8 verified closers + faster payout.', rec: '+EGP 118M Recovered', params: { dp: 10, yrs: 8, price: 0, ad: 6, broker: 4.25, crm: 80, tag: 'Counter: Top-8 Brokers' } },
+          { tag: 'OPTION B • DIRECT DIGITAL', badge: 'bg-blue-50 text-royal border-blue-200', title: 'Bypass Broker War via Direct Search + 100% CRM Strike', desc: 'Shift budget into high-intent Google Search and 100% Dormant CRM AI reactivation.', rec: '+EGP 105M Recovered', params: { dp: 10, yrs: 9, price: 0, ad: 8, broker: 3.0, crm: 100, tag: 'Counter: Direct Strike' } },
+          { tag: 'OPTION C • FULL DEFENSE', badge: 'bg-amber-50 text-amberExec border-amber-200', title: 'Match 4.5% Broker Tier + 8% Down Payment', desc: 'Defend market share aggressively during launch month, then normalize after 30 days.', rec: '+EGP 129M Recovered', params: { dp: 8, yrs: 9, price: 0, ad: 7, broker: 4.5, crm: 70, tag: 'Counter: Full Defense' } }
+        ]
+      }
+    };
+
+    // 4. AI PRESCRIPTIONS (6 Cards)
+    const PRESCRIPTIONS = [
+      { prio: 'Critical Today', badge: 'bg-red-50 text-crimsonExec border-red-200', title: 'Dormant CRM Resurrection (Zero Ad Spend)', source: 'Data by M CRM Audit', impact: '+EGP 68M', conf: '94%', desc: 'Auto-match 1,420 Q2 dormant leads who rejected 15% DP to your 10-year / 8% stepped plan.', params: { dp: 8, yrs: 10, price: 0, ad: 5, broker: 3.0, crm: 100, tag: 'Rx: Dormant CRM' } },
+      { prio: 'Critical Today', badge: 'bg-red-50 text-crimsonExec border-red-200', title: 'Reallocate Meta CPL Trap to GCC Expat Segment', source: 'True Revenue Attribution', impact: '+EGP 54M', conf: '92%', desc: 'Cut EGP 210 cheap-CPL campaigns (0.1% close) and move 35% spend to Riyadh/Dubai buyers (3.4% close).', params: { dp: 12, yrs: 8, price: 0, ad: 7, broker: 3.0, crm: 50, tag: 'Rx: GCC Shift' } },
+      { prio: 'This Week', badge: 'bg-amber-50 text-amberExec border-amber-200', title: 'Adjust 2BR Floor & Lagoon Pricing Elasticity (+4%)', source: 'Market Demand Sizing', impact: '+EGP 29M', conf: '90%', desc: '2BR demand is 2x corridor supply—capture +4% margin on prime views without slowing velocity.', params: { dp: 10, yrs: 8, price: 4, ad: 5, broker: 3.0, crm: 40, tag: 'Rx: 2BR Elasticity' } },
+      { prio: 'This Week', badge: 'bg-amber-50 text-amberExec border-amber-200', title: 'Route Premium Inventory to Top 8 Brokerages', source: 'Broker Velocity Index', impact: '+EGP 42M', conf: '89%', desc: 'Push live availability alerts + 4.0% selective tier strictly to the 8 agencies closing 72% of family units.', params: { dp: 10, yrs: 8, price: 0, ad: 5, broker: 4.0, crm: 30, tag: 'Rx: Top-8 Routing' } },
+      { prio: 'Growth Opportunity', badge: 'bg-emerald-50 text-emeraldExec border-emerald-200', title: 'Pre-Empt Rival Launch via 14-Day Early-Bird Offer', source: 'Launch Signal Radar', impact: '+EGP 47M', conf: '88%', desc: 'Lock active New Cairo prospects before SODIC/Palm Hills launch blitz spikes CPMs by +22%.', params: { dp: 9, yrs: 9, price: 0, ad: 8, broker: 3.25, crm: 80, tag: 'Rx: Pre-Empt Launch' } },
+      { prio: 'Growth Opportunity', badge: 'bg-emerald-50 text-emeraldExec border-emerald-200', title: 'Maximize Day-1 Cash Flow on Commercial Strip', source: 'The Spine Yield Model', impact: '+EGP 35M', conf: '91%', desc: 'Offer 15% DP / 7-Yr plan on prime ground retail where investor demand exceeds supply by +17%.', params: { dp: 15, yrs: 7, price: 2, ad: 5, broker: 3.0, crm: 60, tag: 'Rx: Commercial Cash' } }
+    ];
+
+    // 5. EGYPT REAL ESTATE DEVELOPERS BLOGS & INTELLIGENCE HUB (8 Rich Briefs)
+    const DEV_BLOGS = [
+      {
+        id: 'b1', dev: 'SODIC', devColor: 'bg-blue-50 text-royal border-blue-200', axis: 'East & West Cairo', date: 'Dec 1, 2026', read: '4 min read',
+        title: 'SODIC East & West Q4 Payment Strategy: How 9–10 Year Plans Reshape Buyer Affordability',
+        arTitle: 'استراتيجية صوديك في شرق وغرب القاهرة: تأثير خطط الـ 9 و10 سنين على قرار الشراء',
+        metric: 'Avg Price: EGP 118K/sqm • Demand: Very High',
+        bullets: [
+          'SODIC East (New Heliopolis) and Villette are testing flexible 5%–8% entry down payments to capture young family upgraders.',
+          'In West Cairo, VYE & Karmell maintain strong secondary resale premiums, giving buyers high confidence in delivery timelines.',
+          'Data by M Signal Tracking detected a +29% increase in creative variations emphasizing quarterly installment ceilings.'
+        ],
+        verdict: 'Do not enter a blind 5% DP war across all inventory; counter selectively on slow 3BR units while leveraging Dormant CRM reactivation.',
+        warKey: 'sodic_dp'
+      },
+      {
+        id: 'b2', dev: 'TMG', devColor: 'bg-emerald-50 text-emeraldExec border-emerald-200', axis: 'East Cairo & North Coast', date: 'Nov 29, 2026', read: '5 min read',
+        title: 'TMG Noor & SouthMED Smart-City Demand Velocity: Analyzing Mass-Scale Absorption',
+        arTitle: 'طلعت مصطفى (نور وSouthMED): تحليل سرعة استيعاب السوق للمدن الذكية',
+        metric: 'Est. Monthly Demand: Peak • High Cash Share',
+        bullets: [
+          'Noor Capital Gardens continues to dominate entry-to-mid smart-city search volume across East Cairo.',
+          'SouthMED Ras El Hekma reshaped GCC cross-border buyer expectations, pulling winter pre-bookings 5 weeks earlier.',
+          'Flash cash-discount campaigns create temporary liquidity spikes that pull investor capital from nearby projects.'
+        ],
+        verdict: 'Differentiate on boutique delivery speed and personalized AI Advisor follow-up rather than competing on mega-city volume.',
+        warKey: 'tmg_cash'
+      },
+      {
+        id: 'b3', dev: 'Palm Hills', devColor: 'bg-amber-50 text-amberExec border-amber-200', axis: 'West & East Cairo', date: 'Nov 28, 2026', read: '4 min read',
+        title: 'Palm Hills Badya & New Cairo Buyer Demographics: Where A/A+ Households Are Moving',
+        arTitle: 'ديموغرافية مشتري بالم هيلز (بادية والتجمع): أين تتحرك شريحة A/A+؟',
+        metric: 'Avg Price: EGP 112K/sqm • 2BR Share: 58%',
+        bullets: [
+          'Badya West Cairo attracts 30–42 age-bracket families prioritizing integrated schools and 8–10 year payment flexibility.',
+          'Palm Hills New Cairo sees +42% pre-launch search velocity ahead of signature phase releases.',
+          'Heavy OOH + digital blitzes typically lift corridor Meta CPMs by 18%–24% for 2 weeks.'
+        ],
+        verdict: 'Front-load your high-intent Google Search and CRM campaigns 10 days before Palm Hills launch windows.',
+        warKey: 'mv_ph_broker'
+      },
+      {
+        id: 'b4', dev: 'Emaar Misr', devColor: 'bg-indigo-50 text-indigoExec border-indigo-200', axis: 'East Cairo & North Coast', date: 'Nov 26, 2026', read: '3 min read',
+        title: 'Emaar Misr Soul & Mivida Resale/Primary Index: Pricing Power in Ultra-Luxury',
+        arTitle: 'إعمار مصر (سول وميفيدا): مؤشر التسعير وقوة إعادة البيع في الفئة الفاخرة',
+        metric: 'Resale Premium: +22% YoY • GCC Share: 41%',
+        bullets: [
+          'Mivida remains the East Cairo pricing anchor, proving buyers pay a premium for completed community operations.',
+          'Soul North Coast captures high-net-worth GCC & diaspora buyers willing to place 15%–20% upfront down payments.',
+          'Low cancellation rates (<3%) highlight the value of strict buyer qualification.'
+        ],
+        verdict: 'Use Emaar benchmarks to justify +4% to +6% price elasticity on your prime lagoon and garden-view units.',
+        warKey: 'tmg_cash'
+      },
+      {
+        id: 'b5', dev: 'Mountain View', devColor: 'bg-sky-50 text-royal border-sky-200', axis: 'East/West Cairo & Coast', date: 'Nov 25, 2026', read: '4 min read',
+        title: 'Mountain View iCity & Plage Community Marketing Trends & Broker Mobilization',
+        arTitle: 'ماونتن فيو (آي سيتي وبلاج): اتجاهات تسويق المجتمعات وتحفيز البروكرز',
+        metric: 'Broker Velocity: Top 3 • High Brand Recall',
+        bullets: [
+          'Strong lifestyle storytelling drives high organic search intent across iCity New Cairo and iCity October.',
+          'Aggressive broker engagement programs and rapid commission payouts keep brokerage mindshare high during launches.',
+          '2BR and compact villa typologies show the fastest sell-through velocity.'
+        ],
+        verdict: 'Counter broker diversion surgically by offering selective commission tiers strictly to your Top-8 closing brokerages.',
+        warKey: 'mv_ph_broker'
+      },
+      {
+        id: 'b6', dev: 'Ora', devColor: 'bg-purple-50 text-indigoExec border-purple-200', axis: 'East & West Cairo', date: 'Nov 23, 2026', read: '3 min read',
+        title: 'Ora ZED East & West Positioning: High-Rise Urban Luxury & Pricing Power',
+        arTitle: 'أورا (ZED إيست وويست): التموضع في الفخامة الحضرية وقوة التسعير',
+        metric: 'Avg Price: EGP 132K/sqm • Expat Demand: High',
+        bullets: [
+          'ZED West Park and ZED East clubhouses serve as major conversion catalysts for young affluent buyers.',
+          'Targeted Snapchat and Instagram campaigns resonate strongly with Egyptians abroad in UAE and KSA.',
+          'Finished-unit positioning reduces buyer anxiety around inflation and finishing costs.'
+        ],
+        verdict: 'Highlight turnkey finishing value-adds when competing against Ora rather than discounting headline unit prices.',
+        warKey: 'sodic_dp'
+      },
+      {
+        id: 'b7', dev: 'Tatweer Misr', devColor: 'bg-rose-50 text-crimsonExec border-rose-200', axis: 'Mostakbal City & Coast', date: 'Nov 21, 2026', read: '4 min read',
+        title: 'Tatweer Misr Bloomfields & Il Monte Galala: Mostakbal City Absorption Brief',
+        arTitle: 'تطوير مصر (بلومفيلدز والمونت جلالة): تحليل استيعاب مدينة المستقبل',
+        metric: 'Mostakbal Demand: +31% YoY • Entry 2BR Hot',
+        bullets: [
+          'Mostakbal City has emerged as the fastest-growing East Cairo extension for 115–135m² 2BR apartments.',
+          'Education-anchored community positioning attracts steady end-user family demand.',
+          'Buyers in this corridor are highly sensitive to quarterly installments exceeding EGP 175K.'
+        ],
+        verdict: 'Keep entry 2BR monthly/quarterly installments below market ceiling to capture Mostakbal City spill-over demand.',
+        warKey: 'sodic_dp'
+      },
+      {
+        id: 'b8', dev: 'Hyde Park', devColor: 'bg-teal-50 text-emeraldExec border-teal-200', axis: 'New Cairo — The Spine', date: 'Nov 19, 2026', read: '4 min read',
+        title: 'Hyde Park & New Cairo The Spine Commercial Yield Brief (Grade-A Offices & Retail)',
+        arTitle: 'هايد بارك ومحور The Spine بالتجمع: تقرير عوائد الاستثمار التجاري والإداري',
+        metric: 'Commercial Price: EGP 145K/sqm • Yield: 11–13%',
+        bullets: [
+          'The Spine Axis in New Cairo is witnessing surging corporate and medical demand for 50–90m² turnkey units.',
+          'Investors prioritize rental yield projections and tenant mix over extended 10-year residential plans.',
+          'Dormant commercial leads from 2025 convert at 4.4% when matched with ground-floor retail releases.'
+        ],
+        verdict: 'Focus The Spine campaigns on ROI/yield calculators and reactivate past commercial investors via Infinity X.',
+        warKey: 'tmg_cash'
+      }
+    ];
+
+    // 6. GLOBAL STATE
+    let state = {
+      axis: 'east_cairo',
+      customClient: null,
+      tab: 'pulse',
+      alertIdx: 0,
+      warKey: 'sodic_dp',
+      sim: { dp: 10, yrs: 8, price: 0, ad: 5, broker: 3.0, crm: 20, tag: 'Baseline' },
+      pendingChief: null,
+      blogFilter: 'All',
+      blogQuery: ''
+    };
+    let charts = { trend: null, persona: null, sim: null };
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      el.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+        el.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // 7. TOP CONTROLS: CLIENT EDIT, ARABIC MODE, TABS
+    function toggleClientEdit() {
+      const disp = document.getElementById('clientNameDisplay');
+      const inp = document.getElementById('clientNameInput');
+      const lbl = document.getElementById('clientEditLabel');
+      if (inp.classList.contains('hidden')) {
+        inp.value = disp.textContent;
+        disp.classList.add('hidden');
+        inp.classList.remove('hidden');
+        inp.focus();
+        lbl.textContent = 'Save';
+      } else {
+        const val = inp.value.trim();
+        if (val) {
+          state.customClient = val;
+          syncClientName();
+          showToast(`Project renamed to "${val}"`);
+        }
+        inp.classList.add('hidden');
+        disp.classList.remove('hidden');
+        lbl.textContent = 'Edit';
+      }
+    }
+
+    function syncClientName() {
+      const name = state.customClient || AXES[state.axis].defaultClient;
+      document.getElementById('clientNameDisplay').textContent = name;
+      document.querySelectorAll('.client-bind').forEach(el => { el.textContent = name; });
+    }
+
+    function toggleArabicMode() {
+      const on = document.body.classList.toggle('ar-mode');
+      document.getElementById('arToggleLabel').textContent = on ? 'عربي / EN: مفعّل' : 'عربي / EN: EN Only';
+    }
+
+    function switchTab(tabKey) {
+      state.tab = tabKey;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabKey}`));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tabKey;
+        b.className = active
+          ? 'tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-slate-900 text-white border-slate-900 shadow-sm'
+          : 'tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-white text-slate-600 border-slate-200 hover:text-ink hover:border-slate-300';
+      });
+      setTimeout(() => {
+        if (tabKey === 'pulse') {
+          if (charts.trend) charts.trend.resize();
+          if (charts.persona) charts.persona.resize();
+        }
+        if (tabKey === 'simulator' && charts.sim) charts.sim.resize();
+      }, 40);
+    }
+
+    // 8. PROACTIVE UPCOMING LAUNCH POP-UP
+    function renderPopupContent() {
+      const a = LAUNCH_ALERTS[state.alertIdx];
+      document.getElementById('popCounter').textContent = `${state.alertIdx + 1} / ${LAUNCH_ALERTS.length}`;
+      document.getElementById('popTitle').textContent = a.title;
+      document.getElementById('popBody').textContent = a.body;
+      document.getElementById('popAr').textContent = a.ar;
+    }
+
+    function openLaunchPopup(cycle = false) {
+      const pop = document.getElementById('launchPopup');
+      const isVisible = pop.classList.contains('opacity-100');
+      if (cycle && isVisible) {
+        state.alertIdx = (state.alertIdx + 1) % LAUNCH_ALERTS.length;
+      }
+      renderPopupContent();
+      pop.classList.remove('translate-y-8', 'opacity-0', 'pointer-events-none');
+      pop.classList.add('translate-y-0', 'opacity-100');
+    }
+
+    function nextLaunchAlert() {
+      state.alertIdx = (state.alertIdx + 1) % LAUNCH_ALERTS.length;
+      renderPopupContent();
+    }
+
+    function dismissLaunchPopup() {
+      const pop = document.getElementById('launchPopup');
+      pop.classList.add('translate-y-8', 'opacity-0', 'pointer-events-none');
+      pop.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function prepareFromPopup() {
+      const a = LAUNCH_ALERTS[state.alertIdx];
+      dismissLaunchPopup();
+      switchTab('wargame');
+      selectWarScenario(a.warKey);
+      showToast('Loaded upcoming launch counter-strategy in War-Game');
+    }
+
+    // 9. TAB 1: DAILY PULSE & DEMOGRAPHICS
+    function renderPulse() {
+      const d = AXES[state.axis];
+      document.getElementById('kpiDemand').textContent = d.kpi.demand;
+      document.getElementById('kpiDemandBadge').textContent = d.kpi.demandBadge;
+      document.getElementById('kpiDemandSub').textContent = d.kpi.demandSub;
+      document.getElementById('kpiCac').textContent = d.kpi.cac;
+      document.getElementById('kpiCacBadge').textContent = d.kpi.cacBadge;
+      document.getElementById('kpiCacSub').textContent = d.kpi.cacSub;
+      document.getElementById('kpiPipe').textContent = d.kpi.pipe;
+      document.getElementById('kpiPipeBadge').textContent = d.kpi.pipeBadge;
+      document.getElementById('kpiPipeSub').textContent = d.kpi.pipeSub;
+      document.getElementById('kpiHealth').innerHTML = `${d.kpi.health}<span class="text-lg text-slate-400 font-bold">/100</span>`;
+      document.getElementById('kpiHealthBadge').textContent = d.kpi.healthBadge;
+      document.getElementById('kpiHealthSub').textContent = d.kpi.healthSub;
+
+      document.getElementById('demoAxisTag').textContent = d.label;
+      document.getElementById('demoPopVal').textContent = d.demo.pop;
+      document.getElementById('demoPopSub').textContent = d.demo.popSub;
+      document.getElementById('demoDayVal').textContent = d.demo.day;
+      document.getElementById('demoDaySub').textContent = d.demo.daySub;
+      document.getElementById('demoMonthVal').textContent = d.demo.month;
+      document.getElementById('demoMonthSub').textContent = d.demo.monthSub;
+      document.getElementById('demoShareVal').textContent = d.demo.share;
+      document.getElementById('demoShareSub').textContent = d.demo.upside;
+
+      // Radar cards sync
+      document.getElementById('radAdVel').textContent = d.radar.adVel;
+      document.getElementById('radPayIdx').textContent = d.radar.payIdx;
+      document.getElementById('radBrkSpd').textContent = d.radar.brkSpd;
+
+      // Chart A: Velocity Trend (Bar + Line)
+      const ctxA = document.getElementById('velocityTrendChart').getContext('2d');
+      if (charts.trend) charts.trend.destroy();
+      charts.trend = new Chart(ctxA, {
+        type: 'bar',
+        data: {
+          labels: d.trendLabels,
+          datasets: [
+            { type: 'bar', label: 'Market Total Active Buyers/Mo', data: d.trendMarket, backgroundColor: 'rgba(37, 99, 235, 0.16)', borderColor: '#2563EB', borderWidth: 1.5, borderRadius: 6, yAxisID: 'yMkt' },
+            { type: 'line', label: 'Your Captured Demand/Mo', data: d.trendCaptured, borderColor: '#059669', backgroundColor: '#059669', borderWidth: 2.5, tension: 0.35, pointRadius: 4, yAxisID: 'yCap' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#09090B', font: { size: 11, weight: '600' } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#475569', font: { size: 11 } } },
+            yMkt: { position: 'left', grid: { color: '#F1F5F9' }, ticks: { color: '#2563EB', font: { size: 11 } } },
+            yCap: { position: 'right', grid: { display: false }, ticks: { color: '#059669', font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Chart B: Buyer Persona Doughnut
+      const ctxB = document.getElementById('personaChart').getContext('2d');
+      if (charts.persona) charts.persona.destroy();
+      charts.persona = new Chart(ctxB, {
+        type: 'doughnut',
+        data: {
+          labels: ['End-Users / Families', 'Local Investors', 'GCC Expats / Abroad', 'Commercial / Corp'],
+          datasets: [{
+            data: d.persona,
+            backgroundColor: ['#2563EB', '#6D28D9', '#059669', '#D97706'],
+            borderColor: '#FFFFFF',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#09090B', font: { size: 11, weight: '600' }, boxWidth: 10, padding: 12 } }
+          }
+        }
+      });
+    }
+
+    // 10. TAB 2: COMPETITOR WAR-GAME
+    function selectWarScenario(key) {
+      state.warKey = key;
+      document.querySelectorAll('.war-preset').forEach(btn => {
+        const active = btn.dataset.war === key;
+        btn.classList.toggle('border-royal', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-blue-500/20', active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+      renderWarData(WAR_SCENARIOS[key]);
+    }
+
+    function runCustomWar() {
+      const comp = document.getElementById('customComp').value;
+      const dp = Number(document.getElementById('customDp').value);
+      const yrs = Number(document.getElementById('customYrs').value);
+      const pr = Number(document.getElementById('customPrice').value);
+      const intensity = Math.max(0.7, (10 - dp) * 0.08 + (yrs - 8) * 0.12 - pr * 0.04 + 1);
+      const lostU = Math.max(6, Math.round(12 * intensity));
+      const lostR = Math.round(lostU * 8.4);
+      const cacJ = Math.min(45, Math.max(10, Math.round(20 * intensity)));
+
+      document.querySelectorAll('.war-preset').forEach(b => b.classList.remove('border-royal', 'ring-2', 'ring-blue-500/20'));
+      renderWarData({
+        title: `Custom Threat — ${comp}: ${dp}% DP / ${yrs} Yrs / ${pr >= 0 ? '+' : ''}${pr}% Price`,
+        lostUnits: `-${lostU} Units`, lostRev: `EGP ${lostR}M`, cacJump: `+${cacJ}%`,
+        counters: WAR_SCENARIOS.sodic_dp.counters
+      });
+      showToast(`Simulated Custom Threat: ${comp}`);
+    }
+
+    function renderWarData(sc) {
+      document.getElementById('warTitle').textContent = sc.title;
+      document.getElementById('warLostUnits').textContent = sc.lostUnits;
+      document.getElementById('warLostRev').textContent = sc.lostRev;
+      document.getElementById('warCacJump').textContent = sc.cacJump;
+
+      document.getElementById('warCountersGrid').innerHTML = sc.counters.map(c => `
+        <div class="exec-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${c.badge}">${c.tag}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-ink mt-2.5">${c.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="text-xs font-extrabold text-emeraldExec">${c.rec}</div>
+            <button type="button" onclick='loadToSim(${JSON.stringify(c.params)})'
+              class="w-full py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-xs font-bold transition">
+              Load Counter-Move in AI Simulator →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadToSim(params) {
+      state.sim = { ...params };
+      switchTab('simulator');
+      updateSim();
+      showToast(`Loaded "${params.tag}" into AI Simulator`);
+    }
+
+    // 11. TAB 3: AI DECISION SIMULATOR
+    function resetSimulator() {
+      state.sim = { dp: 10, yrs: 8, price: 0, ad: 5, broker: 3.0, crm: 20, tag: 'Baseline' };
+      updateSim();
+      showToast('Simulator reset to Baseline');
+    }
+
+    function updateSim() {
+      const b = AXES[state.axis].base;
+      const s = state.sim;
+
+      document.getElementById('slDp').value = s.dp;
+      document.getElementById('slYrs').value = s.yrs;
+      document.getElementById('slPrice').value = s.price;
+      document.getElementById('slAd').value = s.ad;
+      document.getElementById('slBroker').value = s.broker;
+      document.getElementById('slCrm').value = s.crm;
+
+      document.getElementById('valDp').textContent = `${s.dp}%`;
+      document.getElementById('valYrs').textContent = `${s.yrs} yrs`;
+      document.getElementById('valPrice').textContent = `${s.price > 0 ? '+' : ''}${s.price}%`;
+      document.getElementById('valAd').textContent = `EGP ${s.ad}M`;
+      document.getElementById('valBroker').textContent = `${s.broker.toFixed(2)}%`;
+      document.getElementById('valCrm').textContent = `${s.crm}%`;
+      document.getElementById('simTag').textContent = s.tag;
+
+      const mult = Math.max(0.6,
+        1 + (10 - s.dp) * 0.026
+          + (s.yrs - 8) * 0.045
+          - s.price * 0.024
+          + (s.ad - 5) * 0.028
+          + (s.broker - 3.0) * 0.09
+          + ((s.crm - 20) / 100) * 0.24
+      );
+
+      const simSales = b.sales90 * mult * (1 + s.price * 0.01);
+      const dpMult = s.dp === 0 ? 0.15 : (s.dp / 10);
+      const simCash = b.cash1 * mult * dpMult * (1 + s.price * 0.01);
+      const simMargin = Math.max(10,
+        b.margin + (s.dp - 10) * 0.14 + (8 - s.yrs) * 0.55 + s.price * 0.85 - (s.broker - 3.0) * 0.85 + ((s.crm - 20) / 100) * 1.4 - Math.max(0, s.ad - 5) * 0.12
+      );
+      const simUnits = Math.max(10, Math.round(b.units * mult));
+
+      document.getElementById('outSales').textContent = `EGP ${simSales.toFixed(0)}M`;
+      setSimDelta('outSalesDelta', ((simSales - b.sales90) / b.sales90) * 100, '%');
+      document.getElementById('outCash').textContent = `EGP ${simCash.toFixed(1)}M`;
+      setSimDelta('outCashDelta', ((simCash - b.cash1) / b.cash1) * 100, '%');
+      document.getElementById('outMargin').textContent = `${simMargin.toFixed(1)}%`;
+      setSimDelta('outMarginDelta', simMargin - b.margin, ' pts');
+      document.getElementById('outUnits').textContent = `${simUnits} Units`;
+      setSimDelta('outUnitsDelta', simUnits - b.units, ' u');
+
+      const ctx = document.getElementById('simChart').getContext('2d');
+      if (charts.sim) charts.sim.destroy();
+      charts.sim = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['90-Day Sales (EGP M)', 'Day-1 Cash (EGP M)', 'Net Margin (x10)'],
+          datasets: [
+            { label: 'Baseline', data: [b.sales90, b.cash1, b.margin * 10], backgroundColor: '#CBD5E1', borderRadius: 6 },
+            { label: 'Under Competitor Threat', data: [b.sales90 * 0.78, b.cash1 * 0.75, (b.margin - 1.5) * 10], backgroundColor: '#FCA5A5', borderRadius: 6 },
+            { label: 'Your Simulated AI Strategy', data: [simSales, simCash, simMargin * 10], backgroundColor: '#2563EB', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#09090B', font: { size: 11, weight: '600' } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#475569', font: { size: 11 } } },
+            y: { grid: { color: '#F1F5F9' }, ticks: { color: '#475569', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function setSimDelta(id, val, suffix) {
+      const el = document.getElementById(id);
+      if (Math.abs(val) < 0.1) {
+        el.textContent = 'Baseline';
+        el.className = 'text-[11px] font-bold text-slate-400 mt-0.5';
+      } else {
+        el.textContent = `${val > 0 ? '+' : ''}${val.toFixed(1)}${suffix}`;
+        el.className = `text-[11px] font-bold mt-0.5 ${val > 0 ? 'text-emeraldExec' : 'text-crimsonExec'}`;
+      }
+    }
+
+    function submitChiefForm(e) {
+      e.preventDefault();
+      const q = document.getElementById('chiefInput').value.trim();
+      if (!q) return;
+      askChief(q);
+      document.getElementById('chiefInput').value = '';
+    }
+
+    function askChief(q) {
+      const box = document.getElementById('chiefOutput');
+      box.classList.remove('hidden');
+      const ql = q.toLowerCase();
+      if (ql.includes('صوديك') || ql.includes('sodic') || ql.includes('5%')) {
+        document.getElementById('chiefTitle').textContent = 'AI Counter-Move: SODIC 5% Down Payment';
+        document.getElementById('chiefEn').textContent = 'Protect Day-1 liquidity by holding 8% DP on a 9-year stepped plan strictly for slow 3BR units, paired with 90% Dormant CRM AI Reactivation.';
+        document.getElementById('chiefAr').textContent = 'الرد الأذكى: ما تنزلش المقدم لـ 5% في المشروع كله؛ نزّل 8% على 9 سنين للوحدات البطيئة فقط وفعّل 90% إحياء للـ CRM.';
+        state.pendingChief = { dp: 8, yrs: 9, price: 0, ad: 6, broker: 3.25, crm: 90, tag: 'AI: Counter SODIC' };
+      } else if (ql.includes('cash') || ql.includes('price')) {
+        document.getElementById('chiefTitle').textContent = 'AI Strategy: Raise Cash Flow Without Discounting';
+        document.getElementById('chiefEn').textContent = 'Shift 35% of ad spend to GCC Expat cash buyers (15% DP, 7-Yr tenor) and activate 80% Dormant CRM matching to boost Day-1 cash by +52% with zero price cut.';
+        document.getElementById('chiefAr').textContent = 'لرفع الكاش فلو بدون خصم: وجّه الإعلانات لمصريين الخليج (مقدم 15% على 7 سنين) مع إحياء الـ CRM.';
+        state.pendingChief = { dp: 15, yrs: 7, price: 0, ad: 7, broker: 3.0, crm: 80, tag: 'AI: Max Cash Flow' };
+      } else if (ql.includes('spine') || ql.includes('commercial')) {
+        document.getElementById('chiefTitle').textContent = 'AI Strategy: The Spine Commercial & Admin Units';
+        document.getElementById('chiefEn').textContent = 'Commercial investors prioritize rental yield over 10-year plans. Offer 15% DP / 7-Yr plan + 2% prime ground retail pricing power and route to specialized corporate brokers.';
+        document.getElementById('chiefAr').textContent = 'لوحدات The Spine التجارية: ركّز على عائد الإيجار بمقدم 15% على 7 سنين واستهدف البروكرز التجاريين المتخصصين.';
+        state.pendingChief = { dp: 15, yrs: 7, price: 2, ad: 6, broker: 3.5, crm: 70, tag: 'AI: The Spine Move' };
+      } else {
+        document.getElementById('chiefTitle').textContent = 'AI Strategy: Dormant CRM Zero-Ad-Spend Resurrection';
+        document.getElementById('chiefEn').textContent = 'Activate 100% Dormant CRM AI Reactivation on Q1/Q2 leads who objected to high down payments, matching them automatically to a 9-year plan for near-zero CAC closings.';
+        document.getElementById('chiefAr').textContent = 'لإنعاش داتا العملاء القديمة: فعّل 100% إحياء للـ CRM بربط العملاء الرافضين للمقدم العالي بخطة 9 سنين بدون صرف إعلانات.';
+        state.pendingChief = { dp: 9, yrs: 9, price: 0, ad: 4, broker: 3.0, crm: 100, tag: 'AI: CRM Resurrection' };
+      }
+    }
+
+    function applyChiefRec() {
+      if (!state.pendingChief) return;
+      state.sim = { ...state.pendingChief };
+      updateSim();
+      showToast('Applied AI Chief of Staff recommendation to sliders');
+    }
+
+    // 12. TAB 4: AI PRESCRIPTIONS
+    function renderPrescriptions() {
+      document.getElementById('prescriptionsGrid').innerHTML = PRESCRIPTIONS.map(p => `
+        <div class="exec-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${p.badge}">${p.prio}</span>
+              <span class="text-xs font-bold text-slate-500">Confidence: <strong class="text-ink">${p.conf}</strong></span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-ink">${p.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500 font-semibold">${p.source}</span>
+              <span class="font-extrabold text-emeraldExec">${p.impact}</span>
+            </div>
+            <button type="button" onclick='loadToSim(${JSON.stringify(p.params)})'
+              class="w-full py-2 rounded-xl bg-slate-900 hover:bg-royal text-white text-xs font-bold transition">
+              Test in AI Simulator →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 13. TAB 5: EGYPT DEVELOPERS BLOGS HUB & MODAL
+    const BLOG_FILTERS = ['All', 'SODIC', 'TMG', 'Palm Hills', 'Emaar Misr', 'Mountain View', 'Ora', 'Tatweer Misr', 'Hyde Park'];
+
+    function renderBlogFilters() {
+      document.getElementById('blogFilterPills').innerHTML = BLOG_FILTERS.map(f => {
+        const active = state.blogFilter === f;
+        return `<button type="button" onclick="setBlogFilter('${f}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">${f}</button>`;
+      }).join('');
+    }
+
+    function setBlogFilter(f) {
+      state.blogFilter = f;
+      renderBlogFilters();
+      renderBlogs();
+    }
+
+    function renderBlogs() {
+      const q = state.blogQuery.toLowerCase();
+      const filtered = DEV_BLOGS.filter(b => {
+        const matchDev = state.blogFilter === 'All' || b.dev === state.blogFilter;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.dev.toLowerCase().includes(q) || b.axis.toLowerCase().includes(q) || b.arTitle.includes(q);
+        return matchDev && matchQ;
+      });
+
+      const grid = document.getElementById('blogsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm font-semibold text-slate-500">No developer briefs match your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => `
+        <article class="exec-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${b.devColor}">${b.dev}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">${b.axis}</span>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">${b.date} • ${b.read}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-ink leading-snug">${b.title}</h3>
+            <p class="ar-block text-xs font-bold text-royal mt-1.5">${b.arTitle}</p>
+            <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-ink">
+              ${b.metric}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="openBlogModal('${b.id}')"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition">
+              Read Full Brief
+            </button>
+            <button type="button" onclick="simulateBlogImpact('${b.warKey}')"
+              class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-royal text-royal hover:text-white text-xs font-bold transition">
+              Simulate Impact →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openBlogModal(id) {
+      const b = DEV_BLOGS.find(x => x.id === id);
+      if (!b) return;
+      const modal = document.getElementById('blogModal');
+      const devTag = document.getElementById('modalDevTag');
+      devTag.textContent = b.dev;
+      devTag.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${b.devColor}`;
+      document.getElementById('modalAxisTag').textContent = b.axis;
+      document.getElementById('modalMeta').textContent = `${b.date} • ${b.read}`;
+      document.getElementById('modalTitle').textContent = b.title;
+      document.getElementById('modalArTitle').textContent = b.arTitle;
+      document.getElementById('modalMetricBar').textContent = b.metric;
+      document.getElementById('modalBullets').innerHTML = b.bullets.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('modalVerdict').textContent = b.verdict;
+      document.getElementById('modalSimBtn').onclick = () => { closeBlogModal(); simulateBlogImpact(b.warKey); };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBlogModal() {
+      const modal = document.getElementById('blogModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simulateBlogImpact(warKey) {
+      switchTab('wargame');
+      selectWarScenario(warKey);
+      showToast('Loaded developer market impact into War-Game');
+    }
+
+    // 14. INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      document.getElementById('axisSelector').addEventListener('change', (e) => {
+        state.axis = e.target.value;
+        state.customClient = null;
+        syncClientName();
+        renderPulse();
+        updateSim();
+        showToast(`Switched Axis: ${AXES[state.axis].label}`);
+      });
+
+      document.getElementById('clientNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') toggleClientEdit();
+      });
+
+      // Wire 6 Sliders
+      const bindSlider = (id, key) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state.sim[key] = Number(e.target.value);
+          state.sim.tag = 'Custom Simulation';
+          updateSim();
+        });
+      };
+      bindSlider('slDp', 'dp');
+      bindSlider('slYrs', 'yrs');
+      bindSlider('slPrice', 'price');
+      bindSlider('slAd', 'ad');
+      bindSlider('slBroker', 'broker');
+      bindSlider('slCrm', 'crm');
+
+      // Blog Search
+      document.getElementById('blogSearch').addEventListener('input', (e) => {
+        state.blogQuery = e.target.value;
+        renderBlogs();
+      });
+
+      // Close modal on backdrop click
+      document.getElementById('blogModal').addEventListener('click', (e) => {
+        if (e.target.id === 'blogModal') closeBlogModal();
+      });
+
+      // Initial Renders
+      syncClientName();
+      switchTab('pulse');
+      renderPulse();
+      selectWarScenario('sodic_dp');
+      updateSim();
+      renderPrescriptions();
+      renderBlogFilters();
+      renderBlogs();
+
+      // Auto slide-in Proactive Upcoming Launch Pop-Up after 3.5 seconds
+      setTimeout(() => openLaunchPopup(false), 3500);
+    });
+  </script>
+</body>
+</html>
